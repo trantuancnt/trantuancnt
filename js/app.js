@@ -1,4 +1,4 @@
-/* Thiệp vu quy Nguyễn Thị Thu Hoài & Trần Tuấn
+/* Thiệp vu quy Nguyễn Thị Thu Hoài - Trần Tuấn
    Ảnh: bỏ vào thư mục images/
    1 ảnh bìa | 2 ảnh lớn | 3 cô dâu | 4 chú rể | 5–12 album
    Đuôi .jpg .jpeg .png .webp đều được. Ví dụ ô 3 nhận images/3.png
@@ -281,7 +281,7 @@ function initCountdown() {
       units.minutes.textContent = "00";
       units.seconds.textContent = "00";
       note.textContent = Date.now() <= endOfDay.getTime()
-        ? "Hôm nay là ngày vu quy của Thu Hoài và Tuấn."
+        ? "Hôm nay là ngày vu quy của Thu Hoài - Trần Tuấn."
         : "Cảm ơn quý khách đã chung vui cùng gia đình.";
       return;
     }
@@ -368,16 +368,10 @@ function initCalendar() {
     const place = icsEscape(CONFIG.address);
     const events = [
       {
-        uid: "com-than-mat-20261225@thiep-thu-hoai-tuan",
-        start: "20261225T100000Z",
-        end: "20261225T130000Z",
-        summary: "Cơm thân mật — Thu Hoài & Tuấn",
-      },
-      {
         uid: "le-vu-quy-20261226@thiep-thu-hoai-tuan",
         start: "20261226T020000Z",
         end: "20261226T060000Z",
-        summary: "Lễ vu quy Thu Hoài & Tuấn",
+        summary: "Lễ vu quy Thu Hoài - Trần Tuấn",
         alarm: true,
       },
     ];
@@ -393,7 +387,7 @@ function initCalendar() {
         "DESCRIPTION:" + icsEscape("Hôn lễ 9 giờ, tiệc chung vui 11 giờ ngày 26.12.2026. " + CONFIG.address),
       ];
       if (event.alarm) {
-        lines.push("BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Ngay mai la le vu quy Thu Hoai va Tuan", "END:VALARM");
+        lines.push("BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Ngay mai la le vu quy Thu Hoai - Tran Tuan", "END:VALARM");
       }
       lines.push("END:VEVENT");
       return lines.map(foldLine).join("\r\n");
@@ -415,7 +409,7 @@ function initCalendar() {
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(link.href), 1500);
-    toast("Đã tải lịch hai mốc: cơm thân mật và ngày vu quy.");
+    toast("Đã tải lịch ngày vu quy.");
   });
 }
 
@@ -426,7 +420,7 @@ function initShare() {
   });
   document.getElementById("share").addEventListener("click", async () => {
     const data = {
-      title: "Thiệp mời lễ vu quy — Thu Hoài & Tuấn",
+      title: "Thiệp mời lễ vu quy — Thu Hoài - Trần Tuấn",
       text: "Trân trọng kính mời dự lễ vu quy ngày 26.12.2026 tại tư gia nhà gái, xã Ea M'Droh, Đắk Lắk.",
       url: location.href,
     };

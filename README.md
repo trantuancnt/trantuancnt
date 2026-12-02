@@ -1,4 +1,4 @@
-# Thiệp vu quy Thu Hoài & Tuấn
+# Thiệp vu quy Thu Hoài - Trần Tuấn
 
 Trang thiệp cưới tĩnh, chỉ HTML, CSS và JavaScript. Mở `index.html` trên điện thoại hoặc máy tính, hoặc đưa cả thư mục lên một host tĩnh rồi gửi link.
 
