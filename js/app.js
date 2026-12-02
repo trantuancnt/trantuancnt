@@ -1,6 +1,6 @@
 /* Thiệp vu quy Nguyễn Thị Thu Hoài - Trần Tuấn
    Ảnh: bỏ vào thư mục images/
-   1–2 ảnh bay ra khi mở phong bì | 3 ảnh lớn | 4 chú rể | 5 cô dâu | 6–12 album
+   1 ảnh trái bay ra | 2 ảnh phải bay ra | 3 ảnh lớn | 4 chú rể | 5 cô dâu | 6–12 album
    Đuôi .jpg .jpeg .png .webp đều được. Ví dụ ô 4 nhận images/4.png
    Nhạc: audio/nhac-nen.mp3
 */
@@ -264,9 +264,7 @@ function initGate() {
       document.body.classList.remove("is-opening");
       document.documentElement.classList.remove("is-sealed");
       main.inert = false;
-      document.getElementById("gate").setAttribute("aria-hidden", "true");
-      document.getElementById("top").focus({ preventScroll: true });
-    }, reduce ? 0 : 1500);
+    }, reduce ? 0 : 1100);
   });
 }
 
