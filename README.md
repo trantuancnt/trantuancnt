@@ -20,9 +20,9 @@ Bỏ file vào thư mục `images/`. Đúng số trên ô:
 
 | File | Vị trí |
 | --- | --- |
-| `1.jpg` | Ảnh trái bay ra khi mở phong bì |
-| `2.jpg` | Ảnh phải bay ra khi mở phong bì |
-| `3.jpg` | Ảnh lớn dưới ngày |
+| `1.jpg` | Ảnh trong thư mời |
+| `2.jpg` | Ảnh nền phần chú rể và cô dâu |
+| `3.jpg` | Ảnh lớn khi mở thiệp, và ảnh cuối |
 | `4.jpg` | Chú rể |
 | `5.jpg` | Cô dâu |
 | `6.jpg` … `12.jpg` | Album |

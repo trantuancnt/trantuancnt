@@ -271,6 +271,8 @@ function initGate() {
 }
 
 function initCountdown() {
+  const days = document.querySelector("[data-unit='days']");
+  if (!days) return;
   const target = new Date(CONFIG.ceremonyISO);
   const endOfDay = new Date("2026-12-26T23:59:59+07:00");
   const units = {
@@ -587,6 +589,41 @@ function initBanks() {
   root.append(section);
 }
 
+function initAlbum() {
+  const slides = [...document.querySelectorAll(".slide")];
+  const thumbs = document.getElementById("thumbs");
+  if (!slides.length || !thumbs) return;
+  slides.forEach((slide) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = slide.dataset.slot;
+    thumbs.append(button);
+  });
+  const buttons = [...thumbs.children];
+  let index = 0;
+  function show(next) {
+    index = (next + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle("is-on", i === index));
+    buttons.forEach((button, i) => button.classList.toggle("is-on", i === index));
+  }
+  document.querySelector(".album-prev").addEventListener("click", () => show(index - 1));
+  document.querySelector(".album-next").addEventListener("click", () => show(index + 1));
+  buttons.forEach((button, i) => button.addEventListener("click", () => show(i)));
+  show(0);
+}
+
+function initRsvp() {
+  const field = document.querySelector("[name=attend]");
+  document.querySelectorAll("[data-attend]").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll("[data-attend]").forEach((item) => item.classList.remove("is-on"));
+      button.classList.add("is-on");
+      if (field) field.value = button.dataset.attend;
+      document.getElementById("wish-form").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+}
+
 function initGift() {
   document.getElementById("gift").addEventListener("click", () => {
     const target = document.getElementById("mung-cuoi");
@@ -610,6 +647,8 @@ function init() {
   initWishes();
   initBanks();
   initGift();
+  initAlbum();
+  initRsvp();
   initPhotos();
 }
 
