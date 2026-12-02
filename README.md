@@ -51,4 +51,4 @@ Mở `js/app.js`, khối `CONFIG`:
 
 ## Bản đồ
 
-Ghim và nút **Chỉ đường** mở đúng vị trí Google Maps của tư gia nhà gái. Link nằm ở nút trong `index.html` và ở `mapsUrl` trong `js/app.js`.
+Bản đồ là ảnh `images/ban-do.jpg`, ghim đúng vị trí Google Maps của tư gia nhà gái. Bấm ảnh hoặc nút **Chỉ đường** đều mở link đó. Link cũng nằm ở `mapsUrl` trong `js/app.js`.
