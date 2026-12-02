@@ -9,6 +9,7 @@ const CONFIG = {
   music: "audio/nhac-nen.mp3",
   ceremonyISO: "2026-12-26T09:00:00+07:00",
   address: "Tư gia nhà gái, Thôn Đoàn Kết, xã Ea M'Droh, tỉnh Đắk Lắk",
+  mapsUrl: "https://maps.app.goo.gl/wNEP612RpUbcR23R7",
   wishFormUrl: "",
   banks: [
     // { who: "Cô dâu", bank: "Vietcombank", name: "NGUYEN THI THU HOAI", number: "0123456789", qr: "images/qr-co-dau.jpg" },
@@ -384,7 +385,7 @@ function initCalendar() {
         "DTEND:" + event.end,
         "SUMMARY:" + icsEscape(event.summary),
         "LOCATION:" + place,
-        "DESCRIPTION:" + icsEscape("Hôn lễ 9 giờ, tiệc chung vui 11 giờ ngày 26.12.2026. " + CONFIG.address),
+        "DESCRIPTION:" + icsEscape("Hôn lễ 9 giờ, tiệc chung vui 11 giờ ngày 26.12.2026. " + CONFIG.address + " " + CONFIG.mapsUrl),
       ];
       if (event.alarm) {
         lines.push("BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Ngay mai la le vu quy Thu Hoai - Tran Tuan", "END:VALARM");

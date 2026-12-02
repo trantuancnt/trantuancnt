@@ -51,4 +51,4 @@ Mở `js/app.js`, khối `CONFIG`:
 
 ## Bản đồ
 
-Ghim hiện tại là vị trí gần đúng của thôn Đoàn Kết, xã Ea M'Droh, chưa phải cổng nhà. Nút **Chỉ đường** mở Google Maps theo địa chỉ trên thiệp. Khi có link Google Maps đúng nhà, thay `href` của nút đó trong `index.html`.
+Ghim và nút **Chỉ đường** mở đúng vị trí Google Maps của tư gia nhà gái. Link nằm ở nút trong `index.html` và ở `mapsUrl` trong `js/app.js`.
