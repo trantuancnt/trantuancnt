@@ -111,8 +111,8 @@ body.is-open main { animation: appear 0.45s ease; }
 .sprig { display: block; }
 .sprig-tr, .sprig-bl, .sprig-mid { pointer-events: none; }
 .gate-card .sprig-tr { position: absolute; top: -8px; right: -6px; width: 96px; height: auto; }
-.gate-card .cover-bride { font-size: clamp(52px, 15vw, 72px); line-height: .9; margin-top: 2px; }
-.gate-card .cover-groom { font-size: clamp(30px, 8vw, 40px); font-weight: 500; }
+.gate-card .cover-bride,
+.gate-card .cover-groom { font-size: clamp(40px, 11vw, 52px); font-weight: 600; line-height: 1.05; }
 .sprig-mid { width: 72px; height: auto; margin: 0 auto 8px; }
 
 .mono {
