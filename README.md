@@ -1,6 +1,17 @@
 # Thiệp vu quy Thu Hoài - Trần Tuấn
 
-Trang thiệp cưới tĩnh, chỉ HTML, CSS và JavaScript. Mở `index.html` trên điện thoại hoặc máy tính, hoặc đưa cả thư mục lên một host tĩnh rồi gửi link.
+Trang thiệp cưới tĩnh, chỉ HTML, CSS và JavaScript. Mở `index.html` trên điện thoại hoặc máy tính, hoặc đưa cả thư mục lên Vercel rồi gửi link.
+
+## Đưa lên Vercel
+
+Gói Hobby của Vercel là miễn phí. Địa chỉ dạng `ten-project.vercel.app` cũng miễn phí. Gắn một tên miền bạn đã mua thì Vercel không thu thêm phí gắn. Mua tên miền mới (`.com`, `.vn`…) thì trả tiền hằng năm cho nơi bán tên miền.
+
+1. Mở [vercel.com/new](https://vercel.com/new), chọn **Import Git Repository**, rồi chọn repo `trantuancnt/trantuancnt`.
+2. Framework Preset để **Other**. Để trống Build Command và Output Directory.
+3. Production Branch: thiệp đang ở nhánh `cursor/thiep-cuoi-thu-hoai-434b`, chưa nằm trên `main`. Muốn khách xem bản này và mỗi lần push nhánh đó là trang tự cập nhật, hãy chọn đúng nhánh đó. Sau khi merge vào `main`, đổi Production Branch thành `main`.
+4. Bấm **Deploy**.
+
+Từ đó, push lên đúng nhánh production là Vercel tự build lại trang. Push nhánh khác chỉ tạo một link xem trước, không đè trang khách đang mở.
 
 Tông thiệp lấy từ thiệp giấy: nền kem, viền hồng, chữ đỏ rượu, chỉ vàng và hoa.
 
