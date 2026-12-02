@@ -8,7 +8,7 @@ const CONFIG = {
   showEmptySlots: true,
   music: "audio/nhac-nen.mp3",
   ceremonyISO: "2026-12-26T09:00:00+07:00",
-  address: "Tư gia nhà gái, Thôn Đoàn Kết (Buôn Dhung), xã Ea M'Droh, tỉnh Đắk Lắk",
+  address: "Tư gia nhà gái, Thôn Đoàn Kết, xã Ea M'Droh, tỉnh Đắk Lắk",
   wishFormUrl: "",
   banks: [
     // { who: "Cô dâu", bank: "Vietcombank", name: "NGUYEN THI THU HOAI", number: "0123456789", qr: "images/qr-co-dau.jpg" },
