@@ -20,19 +20,20 @@ Bỏ file vào thư mục `images/`. Đúng số trên ô:
 
 | File | Vị trí |
 | --- | --- |
-| `1.jpg` | Ảnh bìa, màn mở thiệp |
-| `2.jpg` | Ảnh tròn đầu trang sau khi mở |
-| `3.jpg` | Cô dâu |
+| `1.jpg` | Ảnh trái bay ra khi mở phong bì |
+| `2.jpg` | Ảnh phải bay ra khi mở phong bì |
+| `3.jpg` | Ảnh lớn dưới ngày |
 | `4.jpg` | Chú rể |
-| `5.jpg` … `12.jpg` | Album |
+| `5.jpg` | Cô dâu |
+| `6.jpg` … `12.jpg` | Album |
 
 `.jpeg`, `.png`, `.webp` cũng được. Ô số 3 nhận `images/3.png` nếu không có `3.jpg`.
 
-Khi chưa có ảnh, ô hiện số lớn. Khi đã có ảnh, số nằm ở góc để còn đối chiếu file. Trong `js/app.js`, đặt `showEmptySlots: false` trước khi gửi khách nếu muốn ẩn các ô album 5–12 chưa có ảnh.
+Khi chưa có ảnh, ô hiện số. Trong `js/app.js`, đặt `showEmptySlots: false` trước khi gửi khách nếu muốn ẩn các ô album 6–12 chưa có ảnh.
 
 ## Nhạc
 
-Đặt một file vào `audio/nhac-nen.mp3`. Dùng bài bạn có quyền phát. Khách bấm **Mở thiệp** thì nhạc phát. Nút nốt nhạc góc dưới bật hoặc tắt.
+Đặt một file vào `audio/nhac-nen.mp3`. Dùng bài bạn có quyền phát. Khách bấm phong bì thì nhạc phát. Nút nốt nhạc góc dưới bật hoặc tắt.
 
 ## Link có tên khách
 

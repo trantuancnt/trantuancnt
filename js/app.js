@@ -1,7 +1,7 @@
 /* Thiệp vu quy Nguyễn Thị Thu Hoài - Trần Tuấn
    Ảnh: bỏ vào thư mục images/
-   1 ảnh bìa | 2 ảnh lớn | 3 cô dâu | 4 chú rể | 5–12 album
-   Đuôi .jpg .jpeg .png .webp đều được. Ví dụ ô 3 nhận images/3.png
+   1–2 ảnh bay ra khi mở phong bì | 3 ảnh lớn | 4 chú rể | 5 cô dâu | 6–12 album
+   Đuôi .jpg .jpeg .png .webp đều được. Ví dụ ô 4 nhận images/4.png
    Nhạc: audio/nhac-nen.mp3
 */
 const CONFIG = {
@@ -104,7 +104,14 @@ function loadPhoto(frame) {
 async function initPhotos() {
   const frames = [...document.querySelectorAll("[data-slot]")];
   await Promise.all(frames.map(loadPhoto));
+  const hero = document.querySelector("[data-slot='3']");
+  const closing = document.getElementById("closing");
+  if (hero && closing && hero.classList.contains("is-filled")) {
+    closing.querySelector("img").src = hero.querySelector("img").src;
+    closing.classList.add("is-filled");
+  }
   frames.forEach((frame) => {
+    if (frame.closest("#gate")) return;
     frame.addEventListener("click", () => openLightbox(frame));
     frame.addEventListener("keydown", (event) => {
       if (event.key !== "Enter" && event.key !== " ") return;
@@ -259,7 +266,7 @@ function initGate() {
       main.inert = false;
       document.getElementById("gate").setAttribute("aria-hidden", "true");
       document.getElementById("top").focus({ preventScroll: true });
-    }, reduce ? 0 : 320);
+    }, reduce ? 0 : 1500);
   });
 }
 
@@ -471,7 +478,8 @@ function renderWishes() {
     });
     head.append(name, remove);
     const message = document.createElement("p");
-    message.textContent = wish.message;
+    const extra = [wish.side, wish.attend].filter(Boolean).join(" · ");
+    message.textContent = extra ? wish.message + " (" + extra + ")" : wish.message;
     const time = document.createElement("time");
     time.dateTime = new Date(wish.at).toISOString();
     time.textContent = new Date(wish.at).toLocaleString("vi-VN", {
@@ -511,9 +519,11 @@ function initWishes() {
     const data = new FormData(form);
     const name = clean(data.get("name"), 60);
     const message = clean(data.get("message"), 300);
+    const side = clean(data.get("side"), 40);
+    const attend = clean(data.get("attend"), 80);
     if (!name || !message) return;
     const wishes = loadWishes();
-    wishes.push({ name, message, at: Date.now() });
+    wishes.push({ name, message, side, attend, at: Date.now() });
     try {
       localStorage.setItem(WISH_KEY, JSON.stringify(wishes.slice(-40)));
     } catch {
@@ -536,16 +546,9 @@ function initBanks() {
   const section = document.createElement("section");
   section.className = "section reveal is-in";
   section.id = "mung-cuoi";
-  const kicker = document.createElement("p");
-  kicker.className = "kicker";
-  kicker.textContent = "Mừng cưới";
   const title = document.createElement("h2");
-  title.className = "section-title";
-  title.textContent = "Gửi trao yêu thương";
-  const rule = document.createElement("div");
-  rule.className = "ornament";
-  rule.setAttribute("aria-hidden", "true");
-  rule.append(document.createElement("span"), document.createElement("i"), document.createElement("span"));
+  title.className = "script";
+  title.textContent = "Mừng cưới";
   const list = document.createElement("div");
   list.className = "bank-list";
   CONFIG.banks.forEach((bank) => {
@@ -580,19 +583,22 @@ function initBanks() {
     card.append(copy);
     list.append(card);
   });
-  section.append(kicker, title, rule, list);
+  section.append(title, list);
   root.append(section);
 }
 
-function initScrollHint() {
-  const hint = document.querySelector(".scroll-hint");
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 80) hint.classList.add("is-gone");
-  }, { passive: true });
+function initGift() {
+  document.getElementById("gift").addEventListener("click", () => {
+    const target = document.getElementById("mung-cuoi");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    toast("Gia đình sẽ gửi số tài khoản sau.");
+  });
 }
 
 function init() {
-  initPetals();
   initGate();
   initMusic();
   initGuest();
@@ -603,7 +609,7 @@ function init() {
   initShare();
   initWishes();
   initBanks();
-  initScrollHint();
+  initGift();
   initPhotos();
 }
 
