@@ -28,7 +28,7 @@ Bỏ file vào thư mục `images/`. Đúng số trên ô:
 
 `.jpeg`, `.png`, `.webp` cũng được. Ô số 3 nhận `images/3.png` nếu không có `3.jpg`.
 
-Khi chưa có ảnh, ô hiện số lớn. Khi đã có ảnh, số nằm ở góc để còn đối chiếu file. Trong `js/app.js`, đặt `showEmptySlots: false` trước khi gửi khách nếu muốn ẩn các ô album 5–12 chưa có ảnh.
+Khi chưa có ảnh, ô hiện số. Khi đã có ảnh, số được giấu. Trong `js/app.js`, đặt `showEmptySlots: false` trước khi gửi khách nếu muốn ẩn các ô album 5–12 chưa có ảnh.
 
 ## Nhạc
 
