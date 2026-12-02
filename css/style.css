@@ -173,9 +173,11 @@ body.is-opening .flap, body.is-open .flap { transform: rotateX(198deg); z-index:
 body.is-opening .seal, body.is-open .seal { opacity: 0; transform: translateY(-70px) scale(.7); }
 
 .guest { margin: 10px 0 0; color: var(--rose-deep); }
-.cover-label { margin: 16px 0 0; font-size: 40px; color: var(--rose-deep); }
-.cover-names { margin: 6px 0 0; letter-spacing: .14em; font-size: 15px; }
-.cover-names i, .pair i { font-style: normal; color: var(--rose); padding: 0 4px; }
+.cover-label { margin: 14px 0 0; font-size: 34px; color: var(--rose); }
+.cover-names { margin: 0; line-height: 1; }
+.bride-name { display: block; font-size: 72px; line-height: .85; color: var(--rose-deep); }
+.groom-name { display: block; margin-top: 8px; letter-spacing: .32em; font-size: 13px; text-transform: uppercase; color: var(--ink); }
+.pair .script { font-size: 40px; color: var(--rose-deep); }
 .cover-date { margin: 4px 0 0; letter-spacing: .16em; color: var(--muted); }
 .drawn-heart { width: 72px; height: 64px; margin-top: 18px; opacity: 0; }
 .drawn-heart path {
