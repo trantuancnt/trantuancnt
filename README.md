@@ -12,7 +12,7 @@ Gói Hobby của Vercel là miễn phí. Địa chỉ dạng `ten-project.vercel
 
 Vercel lấy nhánh `main` làm bản khách xem. Mỗi lần `main` có commit mới, trang tự cập nhật. Nếu project đã tạo mà Production Branch đang trỏ nhánh khác, vào **Settings → Environments → Production → Branch Tracking**, đổi lại `main`, rồi bấm **Save**.
 
-Tông thiệp theo mẫu lá thư: phong bì hồng, dấu sáp, ảnh polaroid, chữ xanh xám trên nền trắng.
+Bìa là thẻ giấy kem: tên viết tay, dấu sáp và nút mở thiệp. Bên trong là lời mời, ảnh, lịch và album.
 
 ## Ảnh
 
@@ -32,7 +32,7 @@ Khi chưa có ảnh, ô hiện số. Khi đã có ảnh, số được giấu. T
 
 ## Nhạc
 
-Đặt một file vào `audio/nhac-nen.mp3`. Dùng bài bạn có quyền phát. Khách chạm phong bì thì nhạc phát. Nút nốt nhạc góc dưới bật hoặc tắt.
+Đặt một file vào `audio/nhac-nen.mp3`. Dùng bài bạn có quyền phát. Khách bấm **Mở thiệp mời** thì nhạc phát. Nút nốt nhạc góc dưới bật hoặc tắt.
 
 ## Link có tên khách
 

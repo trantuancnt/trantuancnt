@@ -248,6 +248,8 @@ function initEnvelope() {
     document.documentElement.classList.add("is-open");
     button.setAttribute("aria-expanded", "true");
     playMusic(false);
+    const top = document.getElementById("top");
+    if (top) window.setTimeout(() => top.focus({ preventScroll: true }), 420);
   }
   if (document.documentElement.classList.contains("is-open")) {
     button.setAttribute("aria-expanded", "true");
