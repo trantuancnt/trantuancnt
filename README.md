@@ -12,7 +12,7 @@ Gói Hobby của Vercel là miễn phí. Địa chỉ dạng `ten-project.vercel
 
 Vercel lấy nhánh `main` làm bản khách xem. Mỗi lần `main` có commit mới, trang tự cập nhật. Nếu project đã tạo mà Production Branch đang trỏ nhánh khác, vào **Settings → Environments → Production → Branch Tracking**, đổi lại `main`, rồi bấm **Save**.
 
-Tông thiệp lấy từ thiệp giấy: nền kem, viền hồng, chữ đỏ rượu, chỉ vàng và hoa.
+Tông thiệp theo mẫu lá thư: phong bì hồng, dấu sáp, ảnh polaroid, chữ xanh xám trên nền trắng.
 
 ## Ảnh
 
@@ -20,8 +20,8 @@ Bỏ file vào thư mục `images/`. Đúng số trên ô:
 
 | File | Vị trí |
 | --- | --- |
-| `1.jpg` | Ảnh bìa, màn mở thiệp |
-| `2.jpg` | Ảnh tròn đầu trang sau khi mở |
+| `1.jpg` | Ảnh lớn trong phong bì và ảnh đầu trang |
+| `2.jpg` | Ảnh nhỏ trong phong bì, lịch và ảnh cuối |
 | `3.jpg` | Cô dâu |
 | `4.jpg` | Chú rể |
 | `5.jpg` … `12.jpg` | Album |
@@ -32,13 +32,13 @@ Khi chưa có ảnh, ô hiện số. Khi đã có ảnh, số được giấu. T
 
 ## Nhạc
 
-Đặt một file vào `audio/nhac-nen.mp3`. Dùng bài bạn có quyền phát. Khách bấm **Mở thiệp** thì nhạc phát. Nút nốt nhạc góc dưới bật hoặc tắt.
+Đặt một file vào `audio/nhac-nen.mp3`. Dùng bài bạn có quyền phát. Khách chạm phong bì thì nhạc phát. Nút nốt nhạc góc dưới bật hoặc tắt.
 
 ## Link có tên khách
 
 `index.html?khach=Gia%20đình%20bác%20Năm`
 
-Dòng “Kính gửi …” hiện trên bìa và đầu thiệp.
+Dòng chữ viết tay “Quý vị & Gia đình” đổi thành tên khách.
 
 ## Sửa lịch, tài khoản, lời chúc
 

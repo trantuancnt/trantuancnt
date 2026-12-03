@@ -18,6 +18,7 @@ const CONFIG = {
 };
 
 const WISH_KEY = "thiep-thu-hoai-tuan-wishes-v1";
+const RSVP_KEY = "thiep-thu-hoai-tuan-rsvp-v1";
 
 function clean(value, max) {
   return String(value || "").replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, max);
@@ -240,27 +241,18 @@ function initMusic() {
   });
 }
 
-let opened = false;
-
-function initGate() {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const main = document.getElementById("invitation");
-  main.inert = true;
-  document.documentElement.classList.add("is-sealed");
-  document.querySelector(".open-card").addEventListener("click", () => {
-    if (opened) return;
-    opened = true;
+function initEnvelope() {
+  const button = document.getElementById("open-letter");
+  function open() {
+    if (document.documentElement.classList.contains("is-open")) return;
+    document.documentElement.classList.add("is-open");
+    button.setAttribute("aria-expanded", "true");
     playMusic(false);
-    document.body.classList.add("is-opening");
-    window.setTimeout(() => {
-      document.body.classList.add("is-open");
-      document.body.classList.remove("is-opening");
-      document.documentElement.classList.remove("is-sealed");
-      main.inert = false;
-      document.getElementById("gate").setAttribute("aria-hidden", "true");
-      document.getElementById("top").focus({ preventScroll: true });
-    }, reduce ? 0 : 320);
-  });
+  }
+  if (document.documentElement.classList.contains("is-open")) {
+    button.setAttribute("aria-expanded", "true");
+  }
+  button.addEventListener("click", open);
 }
 
 function initCountdown() {
@@ -304,10 +296,8 @@ function initCountdown() {
 function initGuest() {
   const name = clean(new URLSearchParams(location.search).get("khach"), 80);
   if (!name) return;
-  document.querySelectorAll("[data-guest]").forEach((el) => {
-    el.hidden = false;
-    const slot = el.querySelector("[data-guest-name]");
-    if (slot) slot.textContent = name;
+  document.querySelectorAll("[data-guest-line]").forEach((el) => {
+    el.textContent = name;
   });
 }
 
@@ -327,19 +317,52 @@ function initReveal() {
   nodes.forEach((node) => observer.observe(node));
 }
 
-function initPetals() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const layer = document.querySelector(".petals");
-  const colors = ["#e7a3a3", "#d56b6b", "#f3c7c0", "#e6c98a", "#f0d0cb"];
-  for (let i = 0; i < 12; i += 1) {
-    const petal = document.createElement("i");
-    petal.style.left = (Math.random() * 100) + "%";
-    petal.style.setProperty("--p", colors[i % colors.length]);
-    petal.style.setProperty("--d", (8 + Math.random() * 9) + "s");
-    petal.style.animationDelay = (-Math.random() * 14) + "s";
-    petal.style.width = (8 + Math.random() * 8) + "px";
-    layer.appendChild(petal);
-  }
+function initSideSwitch() {
+  const links = [...document.querySelectorAll(".side-switch a")];
+  links.forEach((link) => {
+    link.addEventListener("click", () => {
+      links.forEach((item) => item.classList.toggle("is-on", item === link));
+    });
+  });
+}
+
+function initRsvp() {
+  const form = document.getElementById("rsvp-form");
+  if (!form) return;
+  const countEl = document.getElementById("rsvp-count");
+  let count = 1;
+  const choice = { attend: "yes", side: "gai" };
+  form.querySelectorAll("[data-field]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const field = button.dataset.field;
+      choice[field] = button.dataset.value;
+      form.querySelectorAll(`[data-field="${field}"]`).forEach((item) => {
+        item.classList.toggle("is-on", item === button);
+      });
+    });
+  });
+  document.getElementById("rsvp-minus").addEventListener("click", () => {
+    count = Math.max(1, count - 1);
+    countEl.textContent = String(count);
+  });
+  document.getElementById("rsvp-plus").addEventListener("click", () => {
+    count = Math.min(12, count + 1);
+    countEl.textContent = String(count);
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = clean(new FormData(form).get("name"), 60);
+    if (!name) return;
+    const entry = { name, attend: choice.attend, side: choice.side, count, at: Date.now() };
+    try {
+      localStorage.setItem(RSVP_KEY, JSON.stringify(entry));
+    } catch {
+      toast("Trình duyệt không cho lưu xác nhận trên máy này.");
+      return;
+    }
+    document.querySelector(".rsvp-done").hidden = false;
+    toast("Đã lưu xác nhận trên máy này.");
+  });
 }
 
 function foldLine(line) {
@@ -534,18 +557,11 @@ function initBanks() {
   if (!Array.isArray(CONFIG.banks) || CONFIG.banks.length === 0) return;
   const root = document.getElementById("bank-root");
   const section = document.createElement("section");
-  section.className = "section reveal is-in";
+  section.className = "block";
   section.id = "mung-cuoi";
-  const kicker = document.createElement("p");
-  kicker.className = "kicker";
-  kicker.textContent = "Mừng cưới";
   const title = document.createElement("h2");
-  title.className = "section-title";
-  title.textContent = "Gửi trao yêu thương";
-  const rule = document.createElement("div");
-  rule.className = "ornament";
-  rule.setAttribute("aria-hidden", "true");
-  rule.append(document.createElement("span"), document.createElement("i"), document.createElement("span"));
+  title.className = "script-title";
+  title.textContent = "Gửi quà mừng cưới";
   const list = document.createElement("div");
   list.className = "bank-list";
   CONFIG.banks.forEach((bank) => {
@@ -571,7 +587,7 @@ function initBanks() {
     }
     const copy = document.createElement("button");
     copy.type = "button";
-    copy.className = "btn ghost";
+    copy.className = "pill";
     copy.textContent = "Chép số tài khoản";
     copy.addEventListener("click", async () => {
       const ok = await copyText(String(bank.number || "").replace(/\s+/g, ""));
@@ -580,30 +596,30 @@ function initBanks() {
     card.append(copy);
     list.append(card);
   });
-  section.append(kicker, title, rule, list);
+  section.append(title, list);
   root.append(section);
 }
 
 function initScrollHint() {
   const hint = document.querySelector(".scroll-hint");
+  if (!hint) return;
   window.addEventListener("scroll", () => {
     if (window.scrollY > 80) hint.classList.add("is-gone");
   }, { passive: true });
 }
 
 function init() {
-  initPetals();
-  initGate();
+  initEnvelope();
   initMusic();
   initGuest();
   initCountdown();
-  initReveal();
   initLightbox();
   initCalendar();
   initShare();
   initWishes();
+  initRsvp();
+  initSideSwitch();
   initBanks();
-  initScrollHint();
   initPhotos();
 }
 
