@@ -69,7 +69,7 @@ html:not(.is-open) body { overflow: hidden; height: 100%; }
   display: grid;
   place-items: center;
   padding: 28px 18px 40px;
-  background-color: #f3eee9;
+  background-color: #f4f0eb;
   background-image: radial-gradient(rgba(170, 140, 130, 0.22) 0.6px, transparent 0.7px);
   background-size: 3px 3px;
   transition: opacity 0.4s ease, visibility 0.4s ease;
@@ -85,89 +85,99 @@ html.is-open .gate {
 .g3 { bottom: 18%; left: 20%; width: 9px; height: 8px; opacity: 0.3; }
 .g4 { bottom: 28%; right: 12%; width: 14px; height: 12px; opacity: 0.22; }
 .gate-card {
-  width: min(328px, 100%);
-  padding: 36px 22px 28px;
+  width: min(350px, calc(100% - 28px));
+  padding: 28px 32px 32px;
   text-align: center;
-  background: #fbf7f3;
-  border-radius: 18px;
-  box-shadow: 0 16px 40px rgba(90, 60, 55, 0.1);
+  background: #fbf6f1;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(90, 60, 55, 0.1);
 }
-.gate-names { margin: 0; font-weight: inherit; color: #9a3d48; }
+.gate-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 8px;
+  font-weight: inherit;
+}
 .gate-names span {
   display: block;
+  width: 100%;
   font-family: "Great Vibes", cursive;
   font-weight: 400;
-  font-size: clamp(58px, 16vw, 68px);
-  line-height: 0.95;
-  color: #9a3d48;
+  font-size: 36px;
+  line-height: 1.15;
+  color: #8b1e1e;
 }
 .gate-names i {
   display: block;
-  margin: -2px 0 -6px;
-  font-family: "Great Vibes", cursive;
-  font-style: normal;
-  font-size: 34px;
-  line-height: 1;
-  color: #9a3d48;
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.4;
+  color: #a33b3b;
 }
 .gate-rule {
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: min(168px, 68%);
-  margin: 14px auto 12px;
+  gap: 12px;
+  width: min(268px, 100%);
+  margin: 0 auto 10px;
 }
-.gate-rule span { flex: 1; height: 1px; background: #e7d5d0; }
+.gate-rule span { flex: 1; height: 1px; background: #e6d5d0; }
 .gate-rule svg { display: block; flex: none; }
 .gate-kicker {
   margin: 0;
   font-family: var(--serif);
   font-style: italic;
   font-weight: 500;
-  font-size: 16px;
-  color: #9a3d48;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #a33b3b;
 }
 .gate-guest {
   margin: 2px 0 0;
   font-family: "Great Vibes", cursive;
   font-weight: 400;
-  font-size: 40px;
-  line-height: 1.15;
-  color: #9a3d48;
+  font-size: 30px;
+  line-height: 1.2;
+  color: #8b1e1e;
 }
 .gate-note {
-  margin: 10px auto 0;
-  max-width: 16em;
+  margin: 8px auto 0;
+  width: min(280px, 100%);
   font-family: var(--serif);
   font-style: italic;
   font-weight: 500;
-  font-size: 16px;
-  line-height: 1.45;
-  color: #8d7f73;
+  font-size: 20px;
+  line-height: 1.65;
+  color: #6a4d4b;
 }
-.wax { width: 86px; height: 86px; margin: 16px auto 0; filter: drop-shadow(0 5px 6px rgba(150, 80, 80, 0.2)); }
+.wax { width: 84px; height: 84px; margin: 14px auto 0; filter: drop-shadow(0 5px 10px rgba(55, 8, 12, 0.2)); }
 .wax svg { display: block; width: 100%; height: 100%; }
 .gate-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin-top: 16px;
-  min-width: 196px;
-  min-height: 44px;
-  padding: 0 22px;
+  margin-top: 8px;
+  min-width: 208px;
+  min-height: 43px;
+  padding: 11px 32px;
   border: 0;
-  border-radius: 999px;
-  background: #922f3c;
-  color: #fffaf7;
-  font-size: 12px;
+  border-radius: 10px;
+  background: #8d2430;
+  color: #fff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 1.68px;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 8px 16px rgba(146, 47, 60, 0.22);
+  box-shadow: 0 8px 23px rgba(95, 12, 16, 0.4);
 }
-.gate-open:hover { background: #7d2834; }
+.gate-open:hover { background: #7a1e29; }
 
 .music {
   position: fixed;
