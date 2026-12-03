@@ -10,15 +10,11 @@ const CONFIG = {
   ceremonyISO: "2026-12-26T09:00:00+07:00",
   address: "Tư gia nhà gái, Thôn Đoàn Kết, xã Ea M'Droh, tỉnh Đắk Lắk",
   mapsUrl: "https://maps.app.goo.gl/wNEP612RpUbcR23R7",
-  wishFormUrl: "",
   banks: [
     // { who: "Cô dâu", bank: "Vietcombank", name: "NGUYEN THI THU HOAI", number: "0123456789", qr: "images/qr-co-dau.jpg" },
     // { who: "Chú rể", bank: "Techcombank", name: "TRAN TUAN", number: "0987654321", qr: "" },
   ],
 };
-
-const WISH_KEY = "thiep-thu-hoai-tuan-wishes-v1";
-const RSVP_KEY = "thiep-thu-hoai-tuan-rsvp-v1";
 
 function clean(value, max) {
   return String(value || "").replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, max);
@@ -259,15 +255,12 @@ function initEnvelope() {
 
 function initCountdown() {
   const target = new Date(CONFIG.ceremonyISO);
-  const endOfDay = new Date("2026-12-26T23:59:59+07:00");
   const units = {
     days: document.querySelector("[data-unit='days']"),
     hours: document.querySelector("[data-unit='hours']"),
     minutes: document.querySelector("[data-unit='minutes']"),
     seconds: document.querySelector("[data-unit='seconds']"),
   };
-  const note = document.querySelector("[data-count-note]");
-
   function render() {
     let diff = target.getTime() - Date.now();
     if (diff <= 0) {
@@ -275,9 +268,6 @@ function initCountdown() {
       units.hours.textContent = "00";
       units.minutes.textContent = "00";
       units.seconds.textContent = "00";
-      note.textContent = Date.now() <= endOfDay.getTime()
-        ? "Hôm nay là ngày vu quy của Thu Hoài - Trần Tuấn."
-        : "Cảm ơn quý khách đã chung vui cùng gia đình.";
       return;
     }
     const days = Math.floor(diff / 86400000);
@@ -325,45 +315,6 @@ function initSideSwitch() {
     link.addEventListener("click", () => {
       links.forEach((item) => item.classList.toggle("is-on", item === link));
     });
-  });
-}
-
-function initRsvp() {
-  const form = document.getElementById("rsvp-form");
-  if (!form) return;
-  const countEl = document.getElementById("rsvp-count");
-  let count = 1;
-  const choice = { attend: "yes", side: "gai" };
-  form.querySelectorAll("[data-field]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const field = button.dataset.field;
-      choice[field] = button.dataset.value;
-      form.querySelectorAll(`[data-field="${field}"]`).forEach((item) => {
-        item.classList.toggle("is-on", item === button);
-      });
-    });
-  });
-  document.getElementById("rsvp-minus").addEventListener("click", () => {
-    count = Math.max(1, count - 1);
-    countEl.textContent = String(count);
-  });
-  document.getElementById("rsvp-plus").addEventListener("click", () => {
-    count = Math.min(12, count + 1);
-    countEl.textContent = String(count);
-  });
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const name = clean(new FormData(form).get("name"), 60);
-    if (!name) return;
-    const entry = { name, attend: choice.attend, side: choice.side, count, at: Date.now() };
-    try {
-      localStorage.setItem(RSVP_KEY, JSON.stringify(entry));
-    } catch {
-      toast("Trình duyệt không cho lưu xác nhận trên máy này.");
-      return;
-    }
-    document.querySelector(".rsvp-done").hidden = false;
-    toast("Đã lưu xác nhận trên máy này.");
   });
 }
 
@@ -463,94 +414,6 @@ function initShare() {
   });
 }
 
-function loadWishes() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(WISH_KEY) || "[]");
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function renderWishes() {
-  const wishes = loadWishes().slice(-40).reverse();
-  const list = document.querySelector(".wish-list");
-  const empty = document.querySelector(".empty-wishes");
-  list.replaceChildren();
-  empty.hidden = wishes.length > 0;
-  wishes.forEach((wish) => {
-    const card = document.createElement("article");
-    card.className = "wish";
-    const head = document.createElement("div");
-    head.className = "wish-head";
-    const name = document.createElement("strong");
-    name.textContent = wish.name;
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.textContent = "Xóa";
-    remove.addEventListener("click", () => {
-      const all = loadWishes();
-      const kept = all.filter((item) => item.at !== wish.at || item.name !== wish.name || item.message !== wish.message);
-      try { localStorage.setItem(WISH_KEY, JSON.stringify(kept)); } catch { /* máy không cho ghi */ }
-      renderWishes();
-    });
-    head.append(name, remove);
-    const message = document.createElement("p");
-    message.textContent = wish.message;
-    const time = document.createElement("time");
-    time.dateTime = new Date(wish.at).toISOString();
-    time.textContent = new Date(wish.at).toLocaleString("vi-VN", {
-      timeZone: "Asia/Ho_Chi_Minh",
-      hour: "2-digit",
-      minute: "2-digit",
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-    });
-    card.append(head, message, time);
-    list.append(card);
-  });
-}
-
-function initWishes() {
-  const form = document.getElementById("wish-form");
-  const note = document.querySelector("[data-wish-note]");
-  const external = safeHttp(CONFIG.wishFormUrl);
-  if (external) {
-    form.hidden = true;
-    document.querySelector(".empty-wishes").hidden = true;
-    document.querySelector(".wish-list").hidden = true;
-    note.textContent = "Quý khách bấm nút bên dưới để gửi lời chúc cho gia đình.";
-    const link = document.createElement("a");
-    link.className = "btn";
-    link.href = external;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Gửi lời chúc";
-    form.insertAdjacentElement("afterend", link);
-    return;
-  }
-  renderWishes();
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const name = clean(data.get("name"), 60);
-    const message = clean(data.get("message"), 300);
-    if (!name || !message) return;
-    const wishes = loadWishes();
-    wishes.push({ name, message, at: Date.now() });
-    try {
-      localStorage.setItem(WISH_KEY, JSON.stringify(wishes.slice(-40)));
-    } catch {
-      toast("Trình duyệt không cho lưu lời chúc trên máy này.");
-      return;
-    }
-    form.reset();
-    renderWishes();
-    toast("Đã lưu lời chúc trên máy này.");
-  });
-}
-
 function prettyNumber(value) {
   return String(value).replace(/\s+/g, "").replace(/(.{4})/g, "$1 ").trim();
 }
@@ -618,8 +481,6 @@ function init() {
   initLightbox();
   initCalendar();
   initShare();
-  initWishes();
-  initRsvp();
   initSideSwitch();
   initBanks();
   initPhotos();
