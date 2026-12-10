@@ -265,6 +265,7 @@ const SIDES = {
     iso: "2026-12-26T09:00:00+07:00",
     day: "26",
     note: "Thứ Bảy · 26.12.2026",
+    footer: "26.12.2026 · Ea M'Droh, Đắk Lắk",
     point: [12.8784986, 107.9932947],
     popup: "Tư gia nhà gái<br>Thôn Đoàn Kết, xã Ea M'Droh",
   },
@@ -279,6 +280,7 @@ const SIDES = {
     iso: "2026-12-28T09:00:00+07:00",
     day: "28",
     note: "Thứ Hai · 28.12.2026",
+    footer: "28.12.2026 · Quảng Phú, Đắk Lắk",
     point: [12.8116737, 108.076521],
     popup: "Tư gia nhà trai<br>21 Tiến Thịnh, Xã Quảng Phú, Đắk Lắk",
   },
@@ -319,6 +321,7 @@ function showSide(key) {
   const mapLink = document.getElementById("map-link");
   mapLink.href = side.maps;
   document.querySelector(".cal-note").textContent = side.note;
+  document.getElementById("footer-line").textContent = side.footer;
   markDay(side.day);
   if (venueMap && venueMarker) {
     venueMarker.setLatLng(side.point);
