@@ -268,12 +268,16 @@ function initEnvelope() {
     if (document.documentElement.classList.contains("is-open")) return;
     document.documentElement.classList.add("is-open");
     button.setAttribute("aria-expanded", "true");
-    playMusic(false);
     const top = document.getElementById("top");
-    if (top) window.setTimeout(() => top.focus({ preventScroll: true }), 420);
+    window.setTimeout(() => playMusic(false), 80);
+    window.setTimeout(() => {
+      document.documentElement.classList.add("can-scroll");
+      if (top) top.focus({ preventScroll: true });
+    }, 640);
   }
   if (document.documentElement.classList.contains("is-open")) {
     button.setAttribute("aria-expanded", "true");
+    document.documentElement.classList.add("can-scroll");
   }
   button.addEventListener("click", open);
 }
