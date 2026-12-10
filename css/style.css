@@ -132,16 +132,20 @@ html.is-open .gate-card {
   line-height: 1.15;
   color: #8b1e1e;
 }
-.gate-names i {
+.twin-hearts {
   display: block;
-  margin: 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 22px;
-  line-height: 1.4;
-  color: #a33b3b;
+  width: 54px;
+  height: 34px;
+  margin: 1px 0 0;
 }
+.end-copy .name-heart {
+  display: inline-block;
+  width: 13px;
+  height: 12px;
+  margin: 0 5px;
+  vertical-align: 1px;
+}
+.end-pair, .end-invite { white-space: nowrap; }
 .gate-rule {
   display: flex;
   align-items: center;
