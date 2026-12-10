@@ -8,7 +8,8 @@
   <meta property="og:title" content="Thiệp mời lễ vu quy — Thu Hoài - Trần Tuấn" />
   <meta property="og:description" content="Hôn lễ lúc 9 giờ, tiệc chung vui lúc 11 giờ, Thứ Bảy 26.12.2026, tại tư gia nhà gái, xã Ea M'Droh, Đắk Lắk." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="images/1.jpg" />
+  <meta property="og:url" content="https://tuan-hoai-wedding.vercel.app/" />
+  <meta property="og:image" content="https://tuan-hoai-wedding.vercel.app/images/1.jpg" />
   <title>Thiệp mời lễ vu quy — Thu Hoài - Trần Tuấn</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f8e7e4'/%3E%3Cpath d='M10 24h44L32 44z' fill='%23f3d4cf'/%3E%3Ccircle cx='32' cy='30' r='6' fill='%23d9a7a4'/%3E%3C/svg%3E" />
   <link rel="preload" href="css/fonts/be-vietnam-pro-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -32,11 +33,14 @@
     html.fonts-wait body { visibility: hidden; }
   </style>
   <script>
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (location.hash === "#nha-trai" && !/\/nha-trai(?:\.html)?$/.test(location.pathname)) {
+      location.replace("/nha-trai" + location.search);
+    } else if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("is-open");
       document.documentElement.classList.add("can-scroll");
     }
     (function () {
+      if (location.hash === "#nha-trai" && !/\/nha-trai(?:\.html)?$/.test(location.pathname)) return;
       var hash = location.hash;
       if (hash !== "#nha-trai" && hash !== "#nha-gai") return;
       document.documentElement.dataset.side = hash;
@@ -192,8 +196,8 @@
         </article>
       </div>
       <div class="side-switch" role="group" aria-label="Xem nhà gái hoặc nhà trai">
-        <a class="pill is-on" href="#nha-gai" data-side="gai">Nhà gái</a>
-        <a class="pill" href="#nha-trai" data-side="trai">Nhà trai</a>
+        <a class="pill is-on" href="/" data-side="gai">Nhà gái</a>
+        <a class="pill" href="/nha-trai" data-side="trai">Nhà trai</a>
       </div>
     </section>
 

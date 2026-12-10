@@ -305,6 +305,9 @@ function showSide(key) {
   mapLink.href = side.maps;
   document.querySelector(".cal-note").textContent = side.note;
   document.getElementById("footer-line").textContent = side.footer;
+  document.title = key === "trai"
+    ? "Thiệp mời lễ Tân Hôn — Thu Hoài - Trần Tuấn"
+    : "Thiệp mời lễ vu quy — Thu Hoài - Trần Tuấn";
   markDay(side.day);
   const mapEl = document.getElementById("venue-map");
   if (mapEl) mapEl.setAttribute("aria-label", side.mapLabel);
@@ -372,10 +375,33 @@ function initReveal() {
 }
 
 function sideFromHash() {
-  const hash = location.hash || document.documentElement.dataset.side || "";
+  const hash = location.hash;
   if (hash === "#nha-trai") return "trai";
   if (hash === "#nha-gai") return "gai";
+  const path = location.pathname.replace(/\.html$/, "").replace(/\/+$/, "");
+  if (path.endsWith("/nha-trai")) return "trai";
+  const saved = document.documentElement.dataset.side || "";
+  if (saved === "#nha-trai") return "trai";
+  if (saved === "#nha-gai") return "gai";
   return "";
+}
+
+function shareLink() {
+  const url = new URL(location.href);
+  if (activeSide === SIDES.trai) {
+    url.pathname = "/nha-trai";
+    url.hash = "";
+    return {
+      title: "Thiệp mời lễ Tân Hôn — Thu Hoài - Trần Tuấn",
+      text: "Trân trọng kính mời dự lễ Tân Hôn lúc 9 giờ, Thứ Hai 28.12.2026, tại tư gia nhà trai, 21 Tiến Thịnh, Xã Quảng Phú, Đắk Lắk.",
+      url: url.origin + "/nha-trai",
+    };
+  }
+  return {
+    title: "Thiệp mời lễ vu quy — Thu Hoài - Trần Tuấn",
+    text: "Trân trọng kính mời dự lễ vu quy lúc 9 giờ, Thứ Bảy 26.12.2026, tại tư gia nhà gái, xã Ea M'Droh, Đắk Lắk.",
+    url: url.origin + "/",
+  };
 }
 
 function selectSide(key) {
@@ -394,7 +420,8 @@ function initSideSwitch() {
   });
   selectSide(sideFromHash() || "gai");
   const saved = document.documentElement.dataset.side;
-  if (saved && !location.hash) {
+  const onGroomPage = /\/nha-trai(?:\.html)?$/.test(location.pathname);
+  if (saved && !location.hash && !onGroomPage) {
     history.replaceState(null, "", location.pathname + location.search + saved);
   }
   window.addEventListener("hashchange", () => {
@@ -481,11 +508,7 @@ function initShare() {
     toast(ok ? "Đã chép địa chỉ." : CONFIG.address);
   });
   document.getElementById("share").addEventListener("click", async () => {
-    const data = {
-      title: "Thiệp mời lễ vu quy — Thu Hoài - Trần Tuấn",
-      text: "Trân trọng kính mời dự lễ vu quy ngày 26.12.2026 tại tư gia nhà gái, xã Ea M'Droh, Đắk Lắk.",
-      url: location.href,
-    };
+    const data = shareLink();
     if (navigator.share) {
       try {
         await navigator.share(data);
@@ -494,8 +517,8 @@ function initShare() {
         if (error && error.name === "AbortError") return;
       }
     }
-    const ok = await copyText(location.href);
-    toast(ok ? "Đã chép đường dẫn thiệp." : location.href);
+    const ok = await copyText(data.url);
+    toast(ok ? "Đã chép đường dẫn thiệp." : data.url);
   });
 }
 
