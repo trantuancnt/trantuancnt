@@ -269,18 +269,18 @@ const SIDES = {
     popup: "Tư gia nhà gái<br>Thôn Đoàn Kết, xã Ea M'Droh",
   },
   trai: {
-    kicker: "Nhà trai",
+    kicker: "Lễ Tân Hôn",
     when: "Vào lúc 09:00 · Thứ Hai",
     date: "28.12.2026",
     lunar: "(nhằm ngày 20 tháng 11 năm Bính Ngọ)",
-    place: "21 Tiến Thịnh<br />Xã Quảng Phú<br />Đắk Lắk",
-    address: "21 Tiến Thịnh, Xã Quảng Phú, Đắk Lắk",
+    place: "Tư gia nhà trai<br />21 Tiến Thịnh<br />Xã Quảng Phú, Đắk Lắk",
+    address: "Tư gia nhà trai, 21 Tiến Thịnh, Xã Quảng Phú, Đắk Lắk",
     maps: "https://maps.app.goo.gl/pDTnAnQc3e3VniRW9",
     iso: "2026-12-28T09:00:00+07:00",
     day: "28",
     note: "Thứ Hai · 28.12.2026",
     point: [12.8116737, 108.076521],
-    popup: "Nhà trai<br>21 Tiến Thịnh, Xã Quảng Phú, Đắk Lắk",
+    popup: "Tư gia nhà trai<br>21 Tiến Thịnh, Xã Quảng Phú, Đắk Lắk",
   },
 };
 
