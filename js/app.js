@@ -2,11 +2,9 @@
    Ảnh: bỏ vào thư mục images/
    1 ảnh bìa | 2 ảnh lớn | 3 cô dâu | 4 chú rể | 5–12 album
    Đuôi .jpg .jpeg .png .webp đều được. Ví dụ ô 3 nhận images/3.png
-   Nhạc: audio/nhac-nen.mp3 — Canon in D Major, Kevin MacLeod, CC BY 4.0
 */
 const CONFIG = {
   showEmptySlots: true,
-  music: "audio/nhac-nen.mp3",
   ceremonyISO: "2026-12-26T09:00:00+07:00",
   address: "Tư gia nhà gái, Thôn Đoàn Kết, xã Ea M'Droh, tỉnh Đắk Lắk",
   mapsUrl: "https://maps.app.goo.gl/wNEP612RpUbcR23R7",
@@ -217,58 +215,6 @@ function initLightbox() {
   }, { passive: true });
 }
 
-let audio = null;
-let musicMissing = false;
-
-function ensureAudio() {
-  if (audio) return audio;
-  audio = new Audio(CONFIG.music);
-  audio.loop = true;
-  audio.preload = "none";
-  audio.volume = 0.55;
-  audio.addEventListener("error", () => { musicMissing = true; });
-  return audio;
-}
-
-function setMusicButton(playing) {
-  const button = document.querySelector(".music");
-  button.classList.toggle("is-on", playing);
-  button.setAttribute("aria-pressed", playing ? "true" : "false");
-  button.setAttribute("aria-label", playing ? "Tắt nhạc nền" : "Phát nhạc nền");
-}
-
-async function playMusic(announce) {
-  if (musicMissing) {
-    if (announce) toast("Thêm file audio/nhac-nen.mp3 để có nhạc nền.");
-    return;
-  }
-  try {
-    await ensureAudio().play();
-    setMusicButton(true);
-  } catch {
-    if (announce) toast("Chưa phát được nhạc. Hãy đặt file audio/nhac-nen.mp3 — bài bạn có quyền dùng.");
-  }
-}
-
-function initMusic() {
-  const warm = () => {
-    const player = ensureAudio();
-    player.preload = "auto";
-    player.load();
-  };
-  if ("requestIdleCallback" in window) window.requestIdleCallback(warm, { timeout: 1500 });
-  else window.setTimeout(warm, 600);
-  document.querySelector(".music").addEventListener("click", async () => {
-    const player = ensureAudio();
-    if (!player.paused) {
-      player.pause();
-      setMusicButton(false);
-      return;
-    }
-    await playMusic(true);
-  });
-}
-
 function initEnvelope() {
   const button = document.getElementById("open-letter");
   function open() {
@@ -276,7 +222,6 @@ function initEnvelope() {
     document.documentElement.classList.add("is-open");
     button.setAttribute("aria-expanded", "true");
     const top = document.getElementById("top");
-    window.setTimeout(() => playMusic(false), 80);
     window.setTimeout(() => {
       document.documentElement.classList.add("can-scroll");
       if (top) top.focus({ preventScroll: true });
@@ -635,7 +580,6 @@ function initMap() {
 
 function init() {
   initEnvelope();
-  initMusic();
   initGuest();
   initCountdown();
   initLightbox();
