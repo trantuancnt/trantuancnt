@@ -386,47 +386,58 @@ function sideFromHash() {
   return "";
 }
 
+function currentSideKey() {
+  const selected = document.querySelector(".side-switch a.is-on");
+  if (selected?.dataset.side === "trai" || selected?.dataset.side === "gai") return selected.dataset.side;
+  return sideFromHash() || "gai";
+}
+
+function pathForSide(key) {
+  return key === "trai" ? "/nha-trai" : "/";
+}
+
 function shareLink() {
-  const url = new URL(location.href);
-  if (activeSide === SIDES.trai) {
-    url.pathname = "/nha-trai";
-    url.hash = "";
+  if (currentSideKey() === "trai") {
     return {
       title: "Thiệp mời lễ Tân Hôn — Thu Hoài - Trần Tuấn",
       text: "Trân trọng kính mời dự lễ Tân Hôn lúc 9 giờ, Thứ Hai 28.12.2026, tại tư gia nhà trai, 21 Tiến Thịnh, Xã Quảng Phú, Đắk Lắk.",
-      url: url.origin + "/nha-trai",
+      url: location.origin + "/nha-trai",
     };
   }
   return {
     title: "Thiệp mời lễ vu quy — Thu Hoài - Trần Tuấn",
     text: "Trân trọng kính mời dự lễ vu quy lúc 9 giờ, Thứ Bảy 26.12.2026, tại tư gia nhà gái, xã Ea M'Droh, Đắk Lắk.",
-    url: url.origin + "/",
+    url: location.origin + "/",
   };
 }
 
-function selectSide(key) {
+function selectSide(key, updateUrl = true) {
   document.querySelectorAll(".side-switch a").forEach((link) => {
     link.classList.toggle("is-on", link.dataset.side === key);
   });
   showSide(key);
+  if (!updateUrl) return;
+  const next = pathForSide(key);
+  const path = location.pathname.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
+  const here = path.endsWith("/nha-trai") ? "/nha-trai" : "/";
+  if (here !== next || location.hash) history.pushState({ side: key }, "", next);
 }
 
 function initSideSwitch() {
   const links = [...document.querySelectorAll(".side-switch a")];
   links.forEach((link) => {
-    link.addEventListener("click", () => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
       selectSide(link.dataset.side);
     });
   });
-  selectSide(sideFromHash() || "gai");
-  const saved = document.documentElement.dataset.side;
-  const onGroomPage = /\/nha-trai(?:\.html)?$/.test(location.pathname);
-  if (saved && !location.hash && !onGroomPage) {
-    history.replaceState(null, "", location.pathname + location.search + saved);
-  }
+  selectSide(sideFromHash() || "gai", false);
   window.addEventListener("hashchange", () => {
     const key = sideFromHash();
     if (key) selectSide(key);
+  });
+  window.addEventListener("popstate", () => {
+    selectSide(sideFromHash() || "gai", false);
   });
 }
 
