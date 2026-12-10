@@ -9,7 +9,7 @@ const CONFIG = {
   music: "audio/nhac-nen.mp3",
   ceremonyISO: "2026-12-26T09:00:00+07:00",
   address: "Tư gia nhà gái, Thôn Đoàn Kết, xã Ea M'Droh, tỉnh Đắk Lắk",
-  mapsUrl: "https://www.openstreetmap.org/?mlat=12.8784986&mlon=107.9932947#map=17/12.8784986/107.9932947",
+  mapsUrl: "https://maps.app.goo.gl/wNEP612RpUbcR23R7",
   banks: [
     // { who: "Cô dâu", bank: "Vietcombank", name: "NGUYEN THI THU HOAI", number: "0123456789", qr: "images/qr-co-dau.jpg" },
     // { who: "Chú rể", bank: "Techcombank", name: "TRAN TUAN", number: "0987654321", qr: "" },
@@ -253,8 +253,82 @@ function initEnvelope() {
   button.addEventListener("click", open);
 }
 
+const SIDES = {
+  gai: {
+    kicker: "Lễ vu quy",
+    when: "Vào lúc 09:00 · Thứ Bảy",
+    date: "26.12.2026",
+    lunar: "(nhằm ngày 18 tháng 11 năm Bính Ngọ)",
+    place: "Tư gia nhà gái<br />Thôn Đoàn Kết<br />xã Ea M'Droh, Đắk Lắk",
+    address: "Tư gia nhà gái, Thôn Đoàn Kết, xã Ea M'Droh, tỉnh Đắk Lắk",
+    maps: "https://maps.app.goo.gl/wNEP612RpUbcR23R7",
+    iso: "2026-12-26T09:00:00+07:00",
+    day: "26",
+    note: "Thứ Bảy · 26.12.2026",
+    point: [12.8784986, 107.9932947],
+    popup: "Tư gia nhà gái<br>Thôn Đoàn Kết, xã Ea M'Droh",
+  },
+  trai: {
+    kicker: "Nhà trai",
+    when: "Vào lúc 09:00 · Thứ Hai",
+    date: "28.12.2026",
+    lunar: "(nhằm ngày 20 tháng 11 năm Bính Ngọ)",
+    place: "21 Tiến Thịnh<br />Xã Quảng Phú<br />Đắk Lắk",
+    address: "21 Tiến Thịnh, Xã Quảng Phú, Đắk Lắk",
+    maps: "https://maps.app.goo.gl/pDTnAnQc3e3VniRW9",
+    iso: "2026-12-28T09:00:00+07:00",
+    day: "28",
+    note: "Thứ Hai · 28.12.2026",
+    point: [12.8116737, 108.076521],
+    popup: "Nhà trai<br>21 Tiến Thịnh, Xã Quảng Phú, Đắk Lắk",
+  },
+};
+
+const HEART = '<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 27C16 27 4 17.5 4 11 4 6.5 7.5 3.2 11.2 3.2 13.4 3.2 15.1 4.4 16 6.2 16.9 4.4 18.6 3.2 20.8 3.2 24.5 3.2 28 6.5 28 11 28 17.5 16 27 16 27z"/></svg>';
+
+let activeSide = SIDES.gai;
+let ceremonyTarget = new Date(SIDES.gai.iso);
+let venueMap = null;
+let venueMarker = null;
+
+function markDay(day) {
+  document.querySelectorAll(".cal-grid span").forEach((cell) => {
+    const value = (cell.dataset.day || cell.textContent || "").trim();
+    if (!/^\d+$/.test(value)) return;
+    cell.dataset.day = value;
+    cell.classList.remove("day-mark");
+    cell.textContent = value;
+  });
+  const cell = document.querySelector('.cal-grid span[data-day="' + day + '"]');
+  if (!cell) return;
+  cell.classList.add("day-mark");
+  cell.innerHTML = HEART + day;
+}
+
+function showSide(key) {
+  const side = SIDES[key] || SIDES.gai;
+  activeSide = side;
+  ceremonyTarget = new Date(side.iso);
+  CONFIG.address = side.address;
+  CONFIG.mapsUrl = side.maps;
+  document.getElementById("event-kicker").textContent = side.kicker;
+  document.getElementById("event-when").textContent = side.when;
+  document.getElementById("event-date").textContent = side.date;
+  document.getElementById("event-lunar").textContent = side.lunar;
+  document.getElementById("event-place-text").innerHTML = side.place;
+  const mapLink = document.getElementById("map-link");
+  mapLink.href = side.maps;
+  document.querySelector(".cal-note").textContent = side.note;
+  markDay(side.day);
+  if (venueMap && venueMarker) {
+    venueMarker.setLatLng(side.point);
+    venueMarker.setPopupContent(side.popup);
+    venueMap.setView(side.point, 16);
+  }
+}
+
 function initCountdown() {
-  const target = new Date(CONFIG.ceremonyISO);
+  const target = { getTime: () => ceremonyTarget.getTime() };
   const units = {
     days: document.querySelector("[data-unit='days']"),
     hours: document.querySelector("[data-unit='hours']"),
@@ -314,8 +388,10 @@ function initSideSwitch() {
   links.forEach((link) => {
     link.addEventListener("click", () => {
       links.forEach((item) => item.classList.toggle("is-on", item === link));
+      showSide(link.dataset.side);
     });
   });
+  showSide("gai");
 }
 
 function foldLine(line) {
@@ -361,7 +437,7 @@ function initCalendar() {
         "DTEND:" + event.end,
         "SUMMARY:" + icsEscape(event.summary),
         "LOCATION:" + place,
-        "DESCRIPTION:" + icsEscape("Hôn lễ 9 giờ, tiệc chung vui 11 giờ ngày 26.12.2026. " + CONFIG.address + " " + CONFIG.mapsUrl),
+        "DESCRIPTION:" + icsEscape(activeSide.when + ", " + activeSide.date + ". " + activeSide.address + " " + activeSide.maps),
       ];
       if (event.alarm) {
         lines.push("BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Ngay mai la le vu quy Thu Hoai - Tran Tuan", "END:VALARM");
@@ -476,12 +552,12 @@ function initScrollHint() {
 function initMap() {
   const el = document.getElementById("venue-map");
   if (!el || typeof L === "undefined") return;
-  const point = [12.8784986, 107.9932947];
-  const map = L.map(el, { scrollWheelZoom: false }).setView(point, 16);
+  const point = SIDES.gai.point;
+  venueMap = L.map(el, { scrollWheelZoom: false }).setView(point, 16);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
-  }).addTo(map);
+  }).addTo(venueMap);
   const icon = L.divIcon({
     className: "venue-pin",
     html: '<svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 24 12 24s12-15 12-24C24 12 18.6 0 12 0z" fill="#8d2430"/><circle cx="12" cy="12" r="4.2" fill="#fff"/></svg>',
@@ -489,8 +565,8 @@ function initMap() {
     iconAnchor: [12, 36],
     popupAnchor: [0, -32],
   });
-  L.marker(point, { icon }).addTo(map).bindPopup("Tư gia nhà gái<br>Thôn Đoàn Kết, xã Ea M'Droh");
-  window.setTimeout(() => map.invalidateSize(), 400);
+  venueMarker = L.marker(point, { icon }).addTo(venueMap).bindPopup(SIDES.gai.popup);
+  window.setTimeout(() => venueMap.invalidateSize(), 400);
 }
 
 function init() {

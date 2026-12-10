@@ -195,17 +195,17 @@
         </article>
       </div>
       <div class="side-switch" role="group" aria-label="Xem nhà gái hoặc nhà trai">
-        <a class="pill is-on" href="#nha-gai">Nhà gái</a>
-        <a class="pill" href="#nha-trai">Nhà trai</a>
+        <a class="pill is-on" href="#nha-gai" data-side="gai">Nhà gái</a>
+        <a class="pill" href="#nha-trai" data-side="trai">Nhà trai</a>
       </div>
     </section>
 
     <section class="block" id="lich-le">
       <article class="event-card">
-        <p class="eyebrow">Lễ vu quy</p>
-        <h2>Vào lúc 09:00 · Thứ Bảy</h2>
-        <p class="event-date">26.12.2026</p>
-        <p class="lunar">(nhằm ngày 18 tháng 11 năm Bính Ngọ)</p>
+        <p class="eyebrow" id="event-kicker">Lễ vu quy</p>
+        <h2 id="event-when">Vào lúc 09:00 · Thứ Bảy</h2>
+        <p class="event-date" id="event-date">26.12.2026</p>
+        <p class="lunar" id="event-lunar">(nhằm ngày 18 tháng 11 năm Bính Ngọ)</p>
         <div class="count" aria-live="polite">
           <div><strong data-unit="days">--</strong><span>Ngày</span></div>
           <div><strong data-unit="hours">--</strong><span>Giờ</span></div>
@@ -213,13 +213,11 @@
           <div><strong data-unit="seconds">--</strong><span>Giây</span></div>
         </div>
         <p class="quote">“Ngày vui này, có quý khách là đủ.”</p>
-        <p class="addr">
+        <p class="addr" id="event-place">
           <span class="pin" aria-hidden="true"></span>
-          Tư gia nhà gái<br />
-          Thôn Đoàn Kết<br />
-          xã Ea M'Droh, Đắk Lắk
+          <span id="event-place-text">Tư gia nhà gái<br />Thôn Đoàn Kết<br />xã Ea M'Droh, Đắk Lắk</span>
         </p>
-        <a class="pill" href="https://www.openstreetmap.org/?mlat=12.8784986&amp;mlon=107.9932947#map=17/12.8784986/107.9932947" target="_blank" rel="noopener noreferrer">Xem bản đồ</a>
+        <a class="pill" id="map-link" href="https://maps.app.goo.gl/wNEP612RpUbcR23R7" target="_blank" rel="noopener noreferrer">Xem bản đồ</a>
       </article>
       <div class="map-shot" id="venue-map" role="region" aria-label="Bản đồ OpenStreetMap, ghim tư gia nhà gái tại thôn Đoàn Kết, xã Ea M'Droh"></div>
       <div class="actions">
@@ -230,9 +228,6 @@
     </section>
 
     <section class="calendar block" id="lich">
-      <div class="photo cal-bg is-empty" data-slot="2" data-alt="" aria-hidden="true">
-        <img alt="" />
-      </div>
       <div class="cal-sheet">
         <p class="cal-year">2026</p>
         <p class="script cal-month">Tháng 12</p>
