@@ -134,9 +134,9 @@ html.is-open .gate-card {
 }
 .twin-hearts {
   display: block;
-  width: 54px;
-  height: 34px;
-  margin: 1px 0 0;
+  width: 46px;
+  height: 29px;
+  margin: 3px 0 2px;
 }
 .end-copy .name-heart {
   display: inline-block;
