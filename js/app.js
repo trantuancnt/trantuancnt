@@ -9,7 +9,7 @@ const CONFIG = {
   music: "audio/nhac-nen.mp3",
   ceremonyISO: "2026-12-26T09:00:00+07:00",
   address: "Tư gia nhà gái, Thôn Đoàn Kết, xã Ea M'Droh, tỉnh Đắk Lắk",
-  mapsUrl: "https://maps.app.goo.gl/wNEP612RpUbcR23R7",
+  mapsUrl: "https://www.openstreetmap.org/?mlat=12.8784986&mlon=107.9932947#map=17/12.8784986/107.9932947",
   banks: [
     // { who: "Cô dâu", bank: "Vietcombank", name: "NGUYEN THI THU HOAI", number: "0123456789", qr: "images/qr-co-dau.jpg" },
     // { who: "Chú rể", bank: "Techcombank", name: "TRAN TUAN", number: "0987654321", qr: "" },

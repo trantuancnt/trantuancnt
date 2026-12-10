@@ -11,10 +11,49 @@
   <meta property="og:image" content="images/1.jpg" />
   <title>Thiệp mời lễ vu quy — Thu Hoài - Trần Tuấn</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f8e7e4'/%3E%3Cpath d='M10 24h44L32 44z' fill='%23f3d4cf'/%3E%3Ccircle cx='32' cy='30' r='6' fill='%23d9a7a4'/%3E%3C/svg%3E" />
+  <link rel="preload" href="css/fonts/be-vietnam-pro-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/be-vietnam-pro-400-normal-vietnamese.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/be-vietnam-pro-500-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/be-vietnam-pro-500-normal-vietnamese.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/be-vietnam-pro-600-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/be-vietnam-pro-600-normal-vietnamese.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/cormorant-garamond-500-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/cormorant-garamond-500-italic-vietnamese.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/cormorant-garamond-500-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/cormorant-garamond-500-normal-vietnamese.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/great-vibes-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/great-vibes-vietnamese.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/playfair-600-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/playfair-600-vietnamese.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    html.fonts-wait body { visibility: hidden; }
+  </style>
   <script>
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("is-open");
+    document.documentElement.classList.add("fonts-wait");
+    (function () {
+      var sample = "Đắk Lắk Kính mời Quý vị Gia đình Thu Hoài Trần Tuấn";
+      var done = function () { document.documentElement.classList.remove("fonts-wait"); };
+      var timeout = setTimeout(done, 1800);
+      var jobs = [];
+      if (document.fonts && document.fonts.load) {
+        jobs = [
+          document.fonts.load("400 15px 'Be Vietnam Pro'", sample),
+          document.fonts.load("500 15px 'Be Vietnam Pro'", sample),
+          document.fonts.load("600 15px 'Be Vietnam Pro'", sample),
+          document.fonts.load("500 32px 'Cormorant Garamond'", sample),
+          document.fonts.load("italic 500 40px 'Cormorant Garamond'", sample),
+          document.fonts.load("400 36px 'Great Vibes'", sample),
+          document.fonts.load("600 14px 'Playfair Display'", sample)
+        ];
+      }
+      Promise.all(jobs).then(function () {
+        clearTimeout(timeout);
+        done();
+      }, done);
+    })();
   </script>
 </head>
 <body>
@@ -151,7 +190,7 @@
           <h2>Nhà trai</h2>
           <p>Ông <strong translate="no">Trần Thường</strong></p>
           <p>Bà <strong translate="no">Nguyễn Thị Sương</strong></p>
-          <p class="addr">21 Tiến Thịnh, Quảng Phú<br />Đắk Lắk</p>
+          <p class="addr">21 Tiến Thịnh,<br />Xã Quảng Phú<br />Đắk Lắk</p>
         </article>
       </div>
       <div class="side-switch" role="group" aria-label="Xem nhà gái hoặc nhà trai">
@@ -166,7 +205,6 @@
         <h2>Vào lúc 09:00 · Thứ Bảy</h2>
         <p class="event-date">26.12.2026</p>
         <p class="lunar">(nhằm ngày 18 tháng 11 năm Bính Ngọ)</p>
-        <p class="event-time">09:00 hôn lễ · 11:00 tiệc chung vui</p>
         <div class="count" aria-live="polite">
           <div><strong data-unit="days">--</strong><span>Ngày</span></div>
           <div><strong data-unit="hours">--</strong><span>Giờ</span></div>
@@ -180,11 +218,16 @@
           Thôn Đoàn Kết<br />
           xã Ea M'Droh, Đắk Lắk
         </p>
-        <a class="pill" href="https://maps.app.goo.gl/wNEP612RpUbcR23R7" target="_blank" rel="noopener noreferrer">Xem bản đồ</a>
+        <a class="pill" href="https://www.openstreetmap.org/?mlat=12.8784986&amp;mlon=107.9932947#map=17/12.8784986/107.9932947" target="_blank" rel="noopener noreferrer">Xem bản đồ</a>
       </article>
-      <a class="map-shot" href="https://maps.app.goo.gl/wNEP612RpUbcR23R7" target="_blank" rel="noopener noreferrer">
-        <img src="images/ban-do.jpg" width="960" height="540" alt="Bản đồ tư gia nhà gái, thôn Đoàn Kết, xã Ea M'Droh" />
-      </a>
+      <div class="map-shot">
+        <iframe
+          title="Bản đồ OpenStreetMap, ghim tư gia nhà gái tại thôn Đoàn Kết, xã Ea M'Droh"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=107.981295%2C12.870499%2C108.005295%2C12.886499&amp;layer=mapnik&amp;marker=12.8784986%2C107.9932947"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
       <div class="actions">
         <button class="pill" type="button" id="copy-address">Chép địa chỉ</button>
         <button class="pill" type="button" id="add-calendar">Thêm vào lịch</button>
