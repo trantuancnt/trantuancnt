@@ -30,10 +30,6 @@ Bỏ file vào thư mục `images/`. Đúng số trên ô:
 
 Khi chưa có ảnh, ô hiện số. Khi đã có ảnh, số được giấu. Trong `js/app.js`, đặt `showEmptySlots: false` trước khi gửi khách nếu muốn ẩn các ô album 5–12 chưa có ảnh.
 
-## Nhạc
-
-Nhạc nền là *Canon in D Major* của Kevin MacLeod, file `audio/nhac-nen.mp3`, giấy phép CC BY 4.0. Chân trang có dòng ghi nguồn. Khách bấm **Mở thiệp mời** thì nhạc phát. Nút nốt nhạc góc dưới bật hoặc tắt.
-
 ## Link có tên khách
 
 `index.html?khach=Gia%20đình%20bác%20Năm`
