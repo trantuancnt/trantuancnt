@@ -142,29 +142,54 @@ function showLightbox(frame) {
   box.querySelector(".next").hidden = single;
 }
 
+function pulsePhoto(image) {
+  image.classList.remove("is-in");
+  void image.offsetWidth;
+  image.classList.add("is-in");
+}
+
+let closeTimer = 0;
+
 function openLightbox(frame) {
   if (!frame.classList.contains("is-filled")) return;
+  window.clearTimeout(closeTimer);
   lastFrame = frame;
   const box = document.getElementById("lightbox");
+  const wasHidden = box.hidden;
+  box.classList.remove("is-closing");
   showLightbox(frame);
   box.hidden = false;
   document.body.classList.add("is-lightbox");
-  box.querySelector(".lightbox-close").focus();
+  pulsePhoto(box.querySelector("img"));
+  if (wasHidden) box.querySelector(".lightbox-close").focus();
 }
 
 function stepLightbox(delta) {
   const list = filledFrames();
   if (!list.length) return;
   const box = document.getElementById("lightbox");
+  if (box.hidden || box.classList.contains("is-closing")) return;
   const next = (Number(box.dataset.index) + delta + list.length) % list.length;
   showLightbox(list[next]);
+  pulsePhoto(box.querySelector("img"));
+}
+
+function finishClose(box) {
+  box.hidden = true;
+  box.classList.remove("is-closing");
+  document.body.classList.remove("is-lightbox");
+  if (lastFrame) lastFrame.focus();
 }
 
 function closeLightbox() {
   const box = document.getElementById("lightbox");
-  box.hidden = true;
-  document.body.classList.remove("is-lightbox");
-  if (lastFrame) lastFrame.focus();
+  if (box.hidden || box.classList.contains("is-closing")) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    finishClose(box);
+    return;
+  }
+  box.classList.add("is-closing");
+  closeTimer = window.setTimeout(() => finishClose(box), 220);
 }
 
 function initLightbox() {
