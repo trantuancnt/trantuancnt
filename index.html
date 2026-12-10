@@ -32,7 +32,16 @@
     html.fonts-wait body { visibility: hidden; }
   </style>
   <script>
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("is-open");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("is-open");
+      document.documentElement.classList.add("can-scroll");
+    }
+    (function () {
+      var hash = location.hash;
+      if (hash !== "#nha-trai" && hash !== "#nha-gai") return;
+      document.documentElement.dataset.side = hash;
+      history.replaceState(null, "", location.pathname + location.search);
+    })();
     document.documentElement.classList.add("fonts-wait");
     (function () {
       var sample = "Đắk Lắk Kính mời Quý vị Gia đình Thu Hoài Trần Tuấn";
