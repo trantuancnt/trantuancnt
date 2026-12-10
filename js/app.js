@@ -473,6 +473,26 @@ function initScrollHint() {
   }, { passive: true });
 }
 
+function initMap() {
+  const el = document.getElementById("venue-map");
+  if (!el || typeof L === "undefined") return;
+  const point = [12.8784986, 107.9932947];
+  const map = L.map(el, { scrollWheelZoom: false }).setView(point, 16);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
+  }).addTo(map);
+  const icon = L.divIcon({
+    className: "venue-pin",
+    html: '<svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 24 12 24s12-15 12-24C24 12 18.6 0 12 0z" fill="#8d2430"/><circle cx="12" cy="12" r="4.2" fill="#fff"/></svg>',
+    iconSize: [24, 36],
+    iconAnchor: [12, 36],
+    popupAnchor: [0, -32],
+  });
+  L.marker(point, { icon }).addTo(map).bindPopup("Tư gia nhà gái<br>Thôn Đoàn Kết, xã Ea M'Droh");
+  window.setTimeout(() => map.invalidateSize(), 400);
+}
+
 function init() {
   initEnvelope();
   initMusic();
@@ -484,6 +504,7 @@ function init() {
   initSideSwitch();
   initBanks();
   initPhotos();
+  initMap();
 }
 
 init();
