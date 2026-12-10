@@ -293,6 +293,7 @@ const SIDES = {
     footer: "26.12.2026 · Ea M'Droh, Đắk Lắk",
     point: [12.8784986, 107.9932947],
     popup: "Tư gia nhà gái<br>Thôn Đoàn Kết, xã Ea M'Droh",
+    mapLabel: "Bản đồ OpenStreetMap, ghim tư gia nhà gái tại thôn Đoàn Kết, xã Ea M'Droh",
   },
   trai: {
     kicker: "Lễ Tân Hôn",
@@ -308,6 +309,7 @@ const SIDES = {
     footer: "28.12.2026 · Quảng Phú, Đắk Lắk",
     point: [12.8116737, 108.076521],
     popup: "Tư gia nhà trai<br>21 Tiến Thịnh, Xã Quảng Phú, Đắk Lắk",
+    mapLabel: "Bản đồ OpenStreetMap, ghim tư gia nhà trai tại 21 Tiến Thịnh, Xã Quảng Phú, Đắk Lắk",
   },
 };
 
@@ -348,6 +350,8 @@ function showSide(key) {
   document.querySelector(".cal-note").textContent = side.note;
   document.getElementById("footer-line").textContent = side.footer;
   markDay(side.day);
+  const mapEl = document.getElementById("venue-map");
+  if (mapEl) mapEl.setAttribute("aria-label", side.mapLabel);
   if (venueMap && venueMarker) {
     venueMarker.setLatLng(side.point);
     venueMarker.setPopupContent(side.popup);
@@ -411,15 +415,31 @@ function initReveal() {
   nodes.forEach((node) => observer.observe(node));
 }
 
+function sideFromHash() {
+  if (location.hash === "#nha-trai") return "trai";
+  if (location.hash === "#nha-gai") return "gai";
+  return "";
+}
+
+function selectSide(key) {
+  document.querySelectorAll(".side-switch a").forEach((link) => {
+    link.classList.toggle("is-on", link.dataset.side === key);
+  });
+  showSide(key);
+}
+
 function initSideSwitch() {
   const links = [...document.querySelectorAll(".side-switch a")];
   links.forEach((link) => {
     link.addEventListener("click", () => {
-      links.forEach((item) => item.classList.toggle("is-on", item === link));
-      showSide(link.dataset.side);
+      selectSide(link.dataset.side);
     });
   });
-  showSide("gai");
+  selectSide(sideFromHash() || "gai");
+  window.addEventListener("hashchange", () => {
+    const key = sideFromHash();
+    if (key) selectSide(key);
+  });
 }
 
 function foldLine(line) {
@@ -580,7 +600,7 @@ function initScrollHint() {
 function initMap() {
   const el = document.getElementById("venue-map");
   if (!el || typeof L === "undefined") return;
-  const point = SIDES.gai.point;
+  const point = activeSide.point;
   venueMap = L.map(el, { scrollWheelZoom: false }).setView(point, 16);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
@@ -593,7 +613,7 @@ function initMap() {
     iconAnchor: [12, 36],
     popupAnchor: [0, -32],
   });
-  venueMarker = L.marker(point, { icon }).addTo(venueMap).bindPopup(SIDES.gai.popup);
+  venueMarker = L.marker(point, { icon }).addTo(venueMap).bindPopup(activeSide.popup);
   window.setTimeout(() => venueMap.invalidateSize(), 400);
 }
 
