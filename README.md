@@ -32,7 +32,7 @@ Khi chưa có ảnh, ô hiện số. Khi đã có ảnh, số được giấu. T
 
 ## Nhạc
 
-Đặt một file vào `audio/nhac-nen.mp3`. Dùng bài bạn có quyền phát. Khách bấm **Mở thiệp mời** thì nhạc phát. Nút nốt nhạc góc dưới bật hoặc tắt.
+Nhạc nền là *Canon in D Major* của Kevin MacLeod, file `audio/nhac-nen.mp3`, giấy phép CC BY 4.0. Chân trang có dòng ghi nguồn. Khách bấm **Mở thiệp mời** thì nhạc phát. Nút nốt nhạc góc dưới bật hoặc tắt.
 
 ## Link có tên khách
 

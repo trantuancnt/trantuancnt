@@ -1,2 +1,3 @@
-Đặt một file nhạc tên đúng nhac-nen.mp3 vào thư mục này.
-Nên dùng bài bạn có quyền phát.
+Nhạc nền đang dùng: Canon in D Major — Kevin MacLeod (incompetech.com).
+Giấy phép Creative Commons Attribution 4.0. Giữ dòng ghi nguồn ở chân trang.
+File phát: nhac-nen.mp3

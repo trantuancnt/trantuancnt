@@ -2,7 +2,7 @@
    Ảnh: bỏ vào thư mục images/
    1 ảnh bìa | 2 ảnh lớn | 3 cô dâu | 4 chú rể | 5–12 album
    Đuôi .jpg .jpeg .png .webp đều được. Ví dụ ô 3 nhận images/3.png
-   Nhạc: audio/nhac-nen.mp3
+   Nhạc: audio/nhac-nen.mp3 — Canon in D Major, Kevin MacLeod, CC BY 4.0
 */
 const CONFIG = {
   showEmptySlots: true,
