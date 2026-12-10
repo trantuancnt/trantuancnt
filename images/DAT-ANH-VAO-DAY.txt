@@ -4,7 +4,7 @@
 2.jpg   Ảnh tròn đầu trang
 3.jpg   Cô dâu
 4.jpg   Chú rể
-5.jpg đến 12.jpg   Album
+5.jpg đến 17.jpg   Album
 
 Đuôi .jpg, .jpeg, .png hoặc .webp đều được.
 Ví dụ: không có 3.jpg thì 3.png vẫn hiện ở ô số 3.
