@@ -222,10 +222,11 @@ function initEnvelope() {
     document.documentElement.classList.add("is-open");
     button.setAttribute("aria-expanded", "true");
     const top = document.getElementById("top");
+    const wait = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 640;
     window.setTimeout(() => {
       document.documentElement.classList.add("can-scroll");
       if (top) top.focus({ preventScroll: true });
-    }, 640);
+    }, wait);
   }
   if (document.documentElement.classList.contains("is-open")) {
     button.setAttribute("aria-expanded", "true");

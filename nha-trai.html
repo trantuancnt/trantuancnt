@@ -41,9 +41,6 @@
   <script>
     if (location.hash === "#nha-trai" && !/\/nha-trai(?:\.html)?$/.test(location.pathname)) {
       location.replace("/nha-trai" + location.search);
-    } else if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("is-open");
-      document.documentElement.classList.add("can-scroll");
     }
     (function () {
       if (location.hash === "#nha-trai" && !/\/nha-trai(?:\.html)?$/.test(location.pathname)) return;
